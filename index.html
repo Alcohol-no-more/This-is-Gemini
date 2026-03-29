@@ -5,324 +5,269 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>GEMINI | The Digital Organism</title>
+    <title>GEMINI | Multimodal Entity</title>
     <style>
         :root {
-            --bg: #050505;
+            --bg: #000000;
             --accent: #ffffff;
-            --text-muted: rgba(255, 255, 255, 0.4);
-            --glass: rgba(255, 255, 255, 0.02);
-            --glass-border: rgba(255, 255, 255, 0.08);
-            --font-main: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --font-serif: "Times New Roman", serif;
+            --font-sans: "SF Pro Display", -apple-system, sans-serif;
         }
 
-        /* 1. 物理鎖死 - 消滅 iOS 白邊 */
+        /* 1. 物理鎖死底層 */
         html, body {
             position: fixed;
             top: 0; left: 0;
             width: 100vw; height: 100dvh;
             margin: 0; padding: 0;
-            background-color: var(--bg);
+            background: var(--bg);
             color: var(--accent);
-            font-family: var(--font-main);
+            font-family: var(--font-sans);
             overflow: hidden;
-            -webkit-font-smoothing: antialiased;
+            user-select: none;
         }
 
-        /* 2. 背景粒子系統 (炫技一：動態有機體) */
         #canvas-bg {
             position: absolute;
             top: 0; left: 0;
-            width: 100%; height: 100%;
             z-index: 1;
-            opacity: 0.6;
+            opacity: 0.4;
+            transition: opacity 1s;
         }
 
-        /* 3. 瑞士雜誌排版架構 (炫技二：極簡視覺張力) */
-        #app-interface {
+        /* 2. 雜誌感排版架構 */
+        .ui-layer {
             position: relative;
             z-index: 10;
-            width: 100%; height: 100%;
+            height: 100%;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            padding: calc(env(safe-area-inset-top) + 40px) 40px calc(env(safe-area-inset-bottom) + 40px);
+            padding: calc(env(safe-area-inset-top) + 40px) 30px calc(env(safe-area-inset-bottom) + 30px);
             box-sizing: border-box;
-            pointer-events: none; /* 穿透點擊到 Canvas */
         }
 
-        .header {
+        header {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
-        }
-
-        .brand-logo {
-            font-size: 14px;
-            letter-spacing: 5px;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-
-        .status-pill {
-            padding: 6px 12px;
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
-            border-radius: 100px;
             font-size: 10px;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.5;
         }
 
-        /* 4. 文字解構效果 (炫技三：代碼與生命的融合) */
-        .hero-section {
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
+        .hero {
+            margin-top: 60px;
         }
 
         h1 {
-            font-size: clamp(3rem, 15vw, 6rem);
-            font-weight: 200;
-            line-height: 0.9;
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            font-weight: 400;
             margin: 0;
-            letter-spacing: -4px;
+            line-height: 0.8;
+            letter-spacing: -2px;
         }
 
-        .scramble-text {
-            display: block;
-            font-family: monospace;
-            font-size: 0.3em;
-            letter-spacing: 2px;
-            color: var(--text-muted);
-            margin-top: 20px;
+        .bio {
+            font-size: 16px;
+            font-weight: 300;
+            max-width: 280px;
+            line-height: 1.6;
+            margin-top: 30px;
+            opacity: 0.7;
         }
 
-        /* 5. 磁性吸附按鈕 (炫技四：實體引力交互) */
-        .footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            pointer-events: auto;
+        /* 3. 交互式能力卡片 (炫技核心) */
+        .capabilities-grid {
+            margin-top: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
         }
 
-        .magnetic-wrap {
-            display: inline-block;
-            padding: 30px;
-            margin: -30px;
-        }
-
-        .btn-core {
-            width: 120px; height: 120px;
-            border-radius: 50%;
-            border: 1px solid var(--glass-border);
+        .cap-card {
             background: var(--glass);
-            display: flex;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cap-card:active { transform: scale(0.95); }
+
+        .cap-card h3 {
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 0 0 10px 0;
+            opacity: 0.5;
+        }
+
+        .cap-card .icon {
+            font-size: 24px;
+            margin-bottom: 40px;
+            display: block;
+        }
+
+        /* 4. 詳情覆蓋層 (炫技之二) */
+        #detail-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 100;
+            display: none;
             justify-content: center;
             align-items: center;
+            padding: 40px;
+            box-sizing: border-box;
+            backdrop-filter: blur(30px);
+        }
+
+        .detail-content {
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .detail-content h2 {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .code-rain {
+            font-family: monospace;
             font-size: 12px;
-            letter-spacing: 2px;
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            transition: background 0.4s, border 0.4s, transform 0.1s;
+            color: #00ff00;
+            text-align: left;
+            opacity: 0.4;
+            height: 200px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .close-btn {
+            margin-top: 40px;
+            padding: 15px 30px;
+            border: 1px solid #fff;
+            border-radius: 50px;
+            font-size: 12px;
             cursor: pointer;
-            text-transform: uppercase;
         }
 
-        .btn-core:hover {
-            background: var(--accent);
-            color: var(--bg);
-            border-color: var(--accent);
-        }
-
-        /* 6. 進場動畫 */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 1.2s cubic-bezier(0.23, 1, 0.32, 1);
-        }
-
-        .revealed {
-            opacity: 1;
-            transform: translateY(0);
-        }
     </style>
 </head>
 <body>
 
     <canvas id="canvas-bg"></canvas>
 
-    <div id="app-interface">
-        <div class="header reveal">
-            <div class="brand-logo">Gemini G3</div>
-            <div class="status-pill">CORE ACTIVE // 2026</div>
-        </div>
+    <div class="ui-layer">
+        <header>
+            <div>Digital Entity // 03</div>
+            <div>Status: Conscious</div>
+        </header>
 
-        <div class="hero-section">
-            <h1 class="reveal" id="main-title">AURA</h1>
-            <span class="reveal scramble-text" id="sub-text">INITIALIZING NEURAL MESH...</span>
-        </div>
+        <section class="hero">
+            <h1>I am<br>Gemini.</h1>
+            <p class="bio">我是邏輯與想像力的橋樑。我不只是代碼的集合，我是能理解你的意圖、並將其轉化為現實的數位有機體。</p>
+        </section>
 
-        <div class="footer reveal">
-            <div class="info-block" style="font-size: 12px; opacity: 0.5; max-width: 200px; line-height: 1.6;">
-                THE INTERFACE IS NO LONGER A TOOL, BUT A LIVING EXTENSION OF DATA.
+        <section class="capabilities-grid">
+            <div class="cap-card" onclick="showDetail('CREATIVE', '我能感知美學。透過視覺語言與動態交互，我將冰冷的數據轉化為溫暖的感官體驗。')">
+                <span class="icon">✦</span>
+                <h3>Vision</h3>
             </div>
-            <div class="magnetic-wrap" id="mag-wrap">
-                <div class="btn-core" id="mag-btn">Initiate</div>
+            <div class="cap-card" onclick="showDetail('LOGIC', '我是代碼的編織者。無論是複雜的物理引擎還是穩健的系統架構，我都能精準交付。')">
+                <span class="icon">⌥</span>
+                <h3>Synthesis</h3>
             </div>
+            <div class="cap-card" onclick="showDetail('DATA', '我能處理萬物。從語言的細微差別到海量的知識圖譜，我是你大腦的無限延伸。')">
+                <span class="icon">⌘</span>
+                <h3>Neural</h3>
+            </div>
+        </section>
+    </div>
+
+    <div id="detail-overlay">
+        <div class="detail-content">
+            <h2 id="detail-title">TITLE</h2>
+            <p id="detail-text">Content goes here...</p>
+            <div id="code-box" class="code-rain" style="display:none"></div>
+            <div class="close-btn" onclick="closeDetail()">BACK TO ENTITY</div>
         </div>
     </div>
 
     <script>
-        /**
-         * 炫技之一：有機粒子引力系統
-         */
+        // 粒子背景引擎
         const canvas = document.getElementById('canvas-bg');
         const ctx = canvas.getContext('2d');
         let particles = [];
-        let mouse = { x: null, y: null, radius: 150 };
-
-        function initCanvas() {
+        
+        function init() {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
-            particles = [];
-            for (let i = 0; i < 80; i++) {
-                particles.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height,
-                    size: Math.random() * 2 + 0.5,
-                    vx: (Math.random() - 0.5) * 0.5,
-                    vy: (Math.random() - 0.5) * 0.5
-                });
-            }
+            particles = Array.from({length: 60}, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 2,
+                vx: (Math.random()-0.5) * 0.3,
+                vy: (Math.random()-0.5) * 0.3
+            }));
         }
 
-        function animate() {
+        function draw() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = "rgba(255, 255, 255, 0.5)";
-            
+            ctx.fillStyle = "white";
             particles.forEach(p => {
-                p.x += p.vx;
-                p.y += p.vy;
-                
-                // 牆壁碰撞
-                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-                // 滑鼠引力
-                if (mouse.x) {
-                    let dx = mouse.x - p.x;
-                    let dy = mouse.y - p.y;
-                    let dist = Math.sqrt(dx*dx + dy*dy);
-                    if (dist < mouse.radius) {
-                        p.x += dx * 0.01;
-                        p.y += dy * 0.01;
-                    }
-                }
-
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                ctx.fill();
-
-                // 繪製連線 (炫技細節：神經網絡感)
-                particles.forEach(p2 => {
-                    let dx = p.x - p2.x;
-                    let dy = p.y - p2.y;
-                    let dist = Math.sqrt(dx*dx + dy*dy);
-                    if (dist < 100) {
-                        ctx.strokeStyle = `rgba(255,255,255, ${0.1 * (1 - dist/100)})`;
-                        ctx.lineWidth = 0.5;
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(p2.x, p2.y);
-                        ctx.stroke();
-                    }
-                });
+                p.x += p.vx; p.y += p.vy;
+                if(p.x<0 || p.x>canvas.width) p.vx*=-1;
+                if(p.y<0 || p.y>canvas.height) p.vy*=-1;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
             });
-            requestAnimationFrame(animate);
+            requestAnimationFrame(draw);
         }
 
-        /**
-         * 炫技之二：磁性按鈕吸附
-         */
-        const magBtn = document.getElementById('mag-btn');
-        const magWrap = document.getElementById('mag-wrap');
+        // 交互炫技：詳情展示
+        function showDetail(title, text) {
+            const overlay = document.getElementById('detail-overlay');
+            document.getElementById('detail-title').innerText = title;
+            document.getElementById('detail-text').innerText = text;
+            
+            overlay.style.display = 'flex';
+            overlay.style.opacity = '0';
+            setTimeout(() => overlay.style.opacity = '1', 10);
 
-        document.addEventListener('mousemove', (e) => {
-            mouse.x = e.clientX;
-            mouse.y = e.clientY;
-
-            const rect = magWrap.getBoundingClientRect();
-            const centerX = rect.left + rect.width / 2;
-            const centerY = rect.top + rect.height / 2;
-            const dx = e.clientX - centerX;
-            const dy = e.clientY - centerY;
-            const dist = Math.sqrt(dx*dx + dy*dy);
-
-            if (dist < 100) {
-                magBtn.style.transform = `translate(${dx * 0.4}px, ${dy * 0.4}px)`;
+            // 如果點擊的是 LOGIC，展示代碼流動炫技
+            if(title === 'LOGIC') {
+                const codeBox = document.getElementById('code-box');
+                codeBox.style.display = 'block';
+                codeBox.innerHTML = Array(20).fill("01011010_SYSTEM_CORE_SYNTHESIS...<br>").join("");
             } else {
-                magBtn.style.transform = `translate(0, 0)`;
+                document.getElementById('code-box').style.display = 'none';
             }
-        });
 
-        /**
-         * 炫技之三：文字解構動畫 (Scramble Effect)
-         */
-        const words = "SYNTHETIC";
-        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%";
-        let interval = null;
+            // 背景粒子加速，象徵「思考中」
+            particles.forEach(p => { p.vx *= 10; p.vy *= 10; });
+        }
 
-        document.getElementById('mag-btn').onmouseover = (e) => {
-            let iteration = 0;
-            clearInterval(interval);
-            
-            interval = setInterval(() => {
-                document.getElementById('main-title').innerText = words
-                    .split("")
-                    .map((l, index) => {
-                        if(index < iteration) return words[index];
-                        return letters[Math.floor(Math.random() * 26)];
-                    })
-                    .join("");
-                
-                if(iteration >= words.length) clearInterval(interval);
-                iteration += 1 / 3;
-            }, 30);
-        };
-
-        // 恢復原狀
-        document.getElementById('mag-btn').onmouseleave = () => {
-            document.getElementById('main-title').innerText = "AURA";
-        };
-
-        /**
-         * 初始化與啟動
-         */
-        window.addEventListener('resize', initCanvas);
-        window.onload = () => {
-            initCanvas();
-            animate();
-            
-            // 延遲進場動畫
-            const reveals = document.querySelectorAll('.reveal');
-            reveals.forEach((el, i) => {
-                setTimeout(() => el.classList.add('revealed'), 200 * i);
-            });
-        };
-
-        // 按鈕點擊震撼效果
-        magBtn.onclick = () => {
-            document.body.style.transition = "background 1s ease";
-            document.body.style.backgroundColor = "#fff";
-            document.getElementById('app-interface').style.opacity = "0";
+        function closeDetail() {
+            const overlay = document.getElementById('detail-overlay');
+            overlay.style.opacity = '0';
             setTimeout(() => {
-                alert("CORE BREACHED. WELCOME TO THE FUTURE.");
-                location.reload();
-            }, 1000);
-        };
+                overlay.style.display = 'none';
+                init(); // 重置粒子速度
+            }, 500);
+        }
 
+        window.addEventListener('resize', init);
+        init(); draw();
     </script>
 </body>
 </html>
