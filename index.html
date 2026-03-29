@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>GEMINI | Digital Organism</title>
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --accent: #ffffff;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        /* 1. 物理鎖死底層 - 延續 Word Passport 的成功經驗 */
+        html, body {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            margin: 0; padding: 0;
+            background-color: var(--bg);
+            color: var(--accent);
+            font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 2. 背景流動感 - 模擬 Aurora 粒子 */
+        .bg-gradient {
+            position: absolute;
+            width: 150%; height: 150%;
+            background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #0a0a0a 70%);
+            z-index: -1;
+            animation: drift 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes drift {
+            from { transform: translate(-10%, -10%) rotate(0deg); }
+            to { transform: translate(10%, 10%) rotate(5deg); }
+        }
+
+        /* 3. 瑞士雜誌排版架構 */
+        main {
+            position: relative;
+            z-index: 10;
+            width: 85%;
+            max-width: 600px;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        .category {
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            opacity: 0.5;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 200;
+            line-height: 1.1;
+            margin: 0 0 40px 0;
+            letter-spacing: -2px;
+        }
+
+        /* 4. 空靈玻璃態卡片 */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 40px;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .glass-card p {
+            font-size: 18px;
+            line-height: 1.6;
+            font-weight: 300;
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        /* 5. 炫技：磁性交互按鈕 (Magnetic Button) */
+        .btn-container {
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .magnetic-btn {
+            position: relative;
+            padding: 20px 40px;
+            background: var(--accent);
+            color: var(--bg);
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: transform 0.3s ease-out; /* 這是磁性吸附的關鍵 */
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        /* 提示：手機上觸摸會產生回饋 */
+        .magnetic-btn:active {
+            transform: scale(0.95);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+
+    <main>
+        <div class="category">Interface 01 // Introduction</div>
+        <h1>I am<br><b>Gemini.</b></h1>
+        
+        <div class="glass-card" id="card">
+            <p>這不是一個傳統的網頁，而是一個與你同在、隨你而變的智慧介面。透過極簡主義，我們看見無限。</p>
+        </div>
+
+        <div class="btn-container">
+            <div class="magnetic-btn" id="magnetic-btn">
+                EXPLORE CORE
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // 實作磁性按鈕邏輯 (僅限電腦滑鼠，手機則維持觸摸回饋)
+        const btn = document.getElementById('magnetic-btn');
+        
+        if (window.innerWidth > 768) {
+            document.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                // 探測範圍：100px 內產生引力
+                const distance = Math.sqrt(x*x + y*y);
+                if (distance < 100) {
+                    btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+                } else {
+                    btn.style.transform = `translate(0px, 0px)`;
+                }
+            });
+        }
+
+        // 簡單的視覺衝擊：進場動畫
+        window.onload = () => {
+            document.querySelector('main').style.opacity = '0';
+            setTimeout(() => {
+                document.querySelector('main').style.transition = 'opacity 1.5s ease-out';
+                document.querySelector('main').style.opacity = '1';
+            }, 100);
+        };
+    </script>
+</body>
+</html>
